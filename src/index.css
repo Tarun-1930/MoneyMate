@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    @apply bg-[#F4F6FA] text-slate-900 dark:bg-[#0B1220] dark:text-slate-100 antialiased transition-colors duration-200;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom sleek range input for banking calculators */
+input[type='range'].mm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #DCE4F2;
+  outline: none;
+}
+
+.dark input[type='range'].mm-slider {
+  background: #24334D;
+}
+
+input[type='range'].mm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #1D63DC;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(11, 59, 140, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.dark input[type='range'].mm-slider::-webkit-slider-thumb {
+  background: #3B82F6;
+  border-color: #0F172A;
+}
+
+input[type='range'].mm-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type='range'].mm-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #1D63DC;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(11, 59, 140, 0.3);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mm-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes mm-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-mm-fade {
+    animation: mm-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-mm-sheet {
+    animation: mm-slide-up 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

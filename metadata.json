@@ -1,0 +1,6 @@
+{
+  "name": "MoneyMate",
+  "description": "Personal money tracker, expense manager, EMI and bank calculator for India with INR formatting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
